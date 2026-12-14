@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e120d" />
+    <title>Jelajah Sumatera Utara — 3D Cultural Heritage Experience</title>
+  </head>
+  <body>
+    <div id="game-container"></div>
+
+    <!-- Layar Pembuka -->
+    <div id="start-screen" class="overlay-screen">
+      <div class="start-card gorga-border">
+        <div class="badge-top">PAMERAN BUDAYA DIGITAL • SUMATERA UTARA</div>
+        <h1 class="main-title">JELAJAH<br /><span>SUMATERA UTARA</span></h1>
+        <p class="subtitle">
+          Telusuri jalur budaya interaktif 3D dari Gerbang Gorga, Tari Tor-Tor, Rumah Bolon,
+          Panorama Danau Toba, Tenun Ulos, Kuliner Khas, hingga Sigale-gale &amp; Air Terjun Sipiso-piso.
+        </p>
+
+        <div class="feature-pills">
+          <span>🏛️ 7 Zona Budaya</span>
+          <span>🎬 Auto Cinematic Tour</span>
+          <span>📱 Portrait HP &amp; PC</span>
+        </div>
+
+        <div class="controls-guide">
+          <div class="guide-item">
+            <strong>Analog Kiri / WASD</strong>
+            <span>Berjalan menyusuri jalur</span>
+          </div>
+          <div class="guide-item">
+            <strong>Geser Layar / Mouse</strong>
+            <span>Melihat sekeliling 360°</span>
+          </div>
+          <div class="guide-item">
+            <strong>Dekati Zona / Periksa</strong>
+            <span>Tur sinematik &amp; narasi otomatis</span>
+          </div>
+        </div>
+
+        <button id="btn-start" class="btn-primary">MULAI PENJELAJAHAN</button>
+      </div>
+    </div>
+
+    <!-- HUD Utama -->
+    <div id="hud" class="hud-layer hidden">
+      <div class="hud-top">
+        <div class="location-pill gorga-strip">
+          <span class="loc-label">LOKASI SAAT INI</span>
+          <strong id="hud-location-name">Gerbang Sumatera Utara</strong>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="progress-pill" title="Zona Budaya Dikunjungi">
+            <span class="prog-label">JEJAK BUDAYA</span>
+            <div class="prog-row">
+              <strong id="hud-progress-text">0 / 7</strong>
+              <div class="prog-bar">
+                <div id="hud-progress-fill" class="prog-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-audio" class="btn-icon" aria-label="Suara Latar" title="Suara Latar">🔊</button>
+          <button id="btn-pause" class="btn-icon" aria-label="Jeda" title="Menu Jeda">⏸️</button>
+        </div>
+      </div>
+
+      <div id="hud-hint" class="hud-hint">
+        Susuri jalan utama ke depan untuk memulai tur budaya Sumatera Utara
+      </div>
+
+      <div id="touch-look-zone" class="touch-look-zone"></div>
+
+      <div class="hud-bottom">
+        <div id="joystick-zone" class="joystick-zone" aria-label="Analog Gerak">
+          <div class="joystick-base">
+            <div id="joystick-stick" class="joystick-stick"></div>
+          </div>
+        </div>
+
+        <button id="btn-interact" class="btn-interact" disabled>
+          <span class="interact-icon">🎬</span>
+          <span id="btn-interact-label">DEKATI<br />DESTINASI</span>
+        </button>
+      </div>
+
+      <div class="desktop-footer-hint">
+        WASD: Jalan • Klik &amp; Geser Layar: Kamera • E: Tur Sinematik • ESC: Jeda
+      </div>
+    </div>
+
+    <!-- Overlay Tur Sinematik Otomatis + Narasi Penjelasan -->
+    <div id="cinematic-overlay" class="cinematic-overlay hidden">
+      <div class="cinematic-letterbox top">
+        <span id="cinematic-badge" class="cinematic-badge">🎬 TUR SINEMATIK • ZONA 1</span>
+        <button id="btn-skip-cinematic" class="btn-skip-cinematic">Lewati Tur ⏭️</button>
+      </div>
+      <div class="cinematic-letterbox bottom">
+        <div class="cinematic-caption-box">
+          <h3 id="cinematic-title">Judul Destinasi</h3>
+          <p id="cinematic-narration">Penjelasan narasi otomatis destinasi...</p>
+          <div class="cinematic-timer-bar">
+            <div id="cinematic-timer-fill" class="cinematic-timer-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Detail Lengkap -->
+    <div id="info-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card gorga-border">
+        <div class="modal-header">
+          <span id="modal-zone-tag" class="modal-tag">ZONA 1 • ARSITEKTUR</span>
+          <h2 id="modal-title">Judul Destinasi</h2>
+        </div>
+        <div class="modal-body">
+          <p id="modal-body">Deskripsi lengkap budaya.</p>
+          <div class="fact-box">
+            <strong>💡 Tahukah Kamu?</strong>
+            <p id="modal-fact-text">Fakta unik budaya Sumatera Utara.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-replay-cinematic" class="btn-secondary">🎬 Putar Ulang Tur</button>
+          <button id="btn-close-modal" class="btn-primary">Lanjutkan Jelajah</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Jeda -->
+    <div id="pause-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card compact gorga-border">
+        <span class="modal-tag">PERMAINAN DIJEDA</span>
+        <h2>Jelajah Sumatera Utara</h2>
+        <p class="pause-stat">Progres Jejak Budaya: <strong id="pause-progress">0 / 7</strong></p>
+        <div class="pause-actions">
+          <button id="btn-resume" class="btn-primary">Lanjutkan</button>
+          <button id="btn-restart" class="btn-secondary">Mulai dari Awal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layar Selesai -->
+    <div id="complete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card gorga-border">
+        <span class="modal-tag">HORAS! EKSPLORASI SELESAI</span>
+        <h2>Duta Budaya Sumatera Utara</h2>
+        <p>
+          Selamat! Anda telah menyelesaikan tur sinematik seluruh 7 destinasi warisan budaya dan alam
+          Sumatera Utara.
+        </p>
+        <div id="complete-stamps" class="stamps-grid"></div>
+        <div class="pause-actions">
+          <button id="btn-continue-explore" class="btn-primary">Jelajah Bebas</button>
+          <button id="btn-replay" class="btn-secondary">Ulangi Tur</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
